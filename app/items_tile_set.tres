@@ -1,0 +1,36 @@
+[gd_resource type="TileSet" format=3 uid="uid://cd7ysk57pyesl"]
+
+[ext_resource type="Texture2D" uid="uid://cm2dfmfnijmah" path="res://city_tilemap.png" id="1_xd1w2"]
+[ext_resource type="Texture2D" uid="uid://bquqrhu7selg0" path="res://tiny_farm_tilemap.png" id="2_41t21"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_e2s8u"]
+texture = ExtResource("1_xd1w2")
+separation = Vector2i(1, 1)
+3:12/0 = 0
+3:13/0 = 0
+3:14/0 = 0
+24:0/0 = 0
+24:3/0 = 0
+24:6/0 = 0
+24:9/0 = 0
+24:12/0 = 0
+24:15/0 = 0
+9:10/0 = 0
+10:10/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_s6aak"]
+texture = ExtResource("2_41t21")
+separation = Vector2i(1, 1)
+0:9/0 = 0
+0:10/0 = 0
+1:10/0 = 0
+2:10/0 = 0
+0:6/0 = 0
+4:6/0 = 0
+8:3/0 = 0
+3:2/0 = 0
+1:9/0 = 0
+
+[resource]
+sources/0 = SubResource("TileSetAtlasSource_e2s8u")
+sources/1 = SubResource("TileSetAtlasSource_s6aak")
