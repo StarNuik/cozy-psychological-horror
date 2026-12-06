@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://eg5o50hjvxvn"]
+
+[ext_resource type="Texture2D" uid="uid://cm2dfmfnijmah" path="res://city_tilemap.png" id="1_kh24r"]
+[ext_resource type="Script" uid="uid://bxv2q6qrcx7ip" path="res://npc.gd" id="2_ul7y6"]
+[ext_resource type="Texture2D" uid="uid://g6ksomtiybrc" path="res://message_square.png" id="3_bc6q4"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_suq7a"]
+texture = ExtResource("3_bc6q4")
+texture_margin_left = 14.0
+texture_margin_top = 15.0
+texture_margin_right = 14.0
+texture_margin_bottom = 23.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_aoqm3"]
+
+[node name="Npc" type="Sprite2D" unique_id=475664308]
+y_sort_enabled = true
+texture = ExtResource("1_kh24r")
+offset = Vector2(0, -8)
+region_enabled = true
+region_rect = Rect2(408, 153, 16, 16)
+script = ExtResource("2_ul7y6")
+BARK_DURATION = 3.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1262587970]
+visible = false
+z_index = 2
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -178.0
+offset_top = -127.0
+offset_right = 1186.0
+offset_bottom = 287.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.25, 0.25)
+size_flags_horizontal = 8
+size_flags_vertical = 8
+alignment = 2
+metadata/_edit_group_ = true
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer" unique_id=1795586597]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxTexture_suq7a")
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/PanelContainer" unique_id=415156105]
+layout_mode = 2
+theme_override_constants/margin_left = 3
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 3
+theme_override_constants/margin_bottom = 3
+
+[node name="Label" type="Label" parent="VBoxContainer/PanelContainer/MarginContainer" unique_id=530979287]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 16
+text = "Hi!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="." unique_id=206277578]
+visible = false
+z_index = 100
+texture_filter = 2
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -28.0
+offset_top = -38.0
+offset_right = 132.0
+offset_bottom = 15.333328
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.25, 0.25)
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 32
+text = "Bob"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="BarkArea" type="Area2D" parent="." unique_id=1968568561]
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BarkArea" unique_id=1982061579]
+position = Vector2(0, -4)
+shape = SubResource("CircleShape2D_aoqm3")
+
+[connection signal="area_entered" from="BarkArea" to="." method="_on_area_2d_area_entered"]
