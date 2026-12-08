@@ -6,7 +6,7 @@
 [ext_resource type="FontFile" uid="uid://coc34jn1o746d" path="res://NotoColorEmoji.ttf" id="4_04jrr"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_jd3ek"]
-radius = 35.057095
+radius = 8.0
 
 [node name="PlayerCharacter" type="Sprite2D" unique_id=736178698]
 texture = ExtResource("1_0hvvw")
@@ -16,6 +16,7 @@ region_rect = Rect2(0, 170, 16, 16)
 script = ExtResource("2_6qc1w")
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=734538710]
+visible = false
 position = Vector2(0, -4)
 scale = Vector2(0.45665056, 0.45665056)
 color = Color(1, 0.9573333, 0.92, 1)

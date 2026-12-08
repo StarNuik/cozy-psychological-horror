@@ -1,6 +1,7 @@
 [gd_resource type="TileSet" format=3 uid="uid://d3oy2b6gywkoy"]
 
 [ext_resource type="Texture2D" uid="uid://12qwa4y2jxn6" path="res://tiny_factory_tilemap.png" id="1_eajt6"]
+[ext_resource type="Texture2D" uid="uid://cm2dfmfnijmah" path="res://city_tilemap.png" id="2_clfpx"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_clfpx"]
 vertices = PackedVector2Array(8, 0, -8, 0, -8, -8, 8, -8)
@@ -123,7 +124,129 @@ separation = Vector2i(1, 1)
 8:2/0/modulate = Color(1, 0, 0, 1)
 8:2/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_eajt6")
 
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_sx7c6"]
+vertices = PackedVector2Array(8, 8, -8, 8, -8, 0, 8, 0)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(8, 8, -8, 8, -8, 0, 8, 0)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_cub5c"]
+vertices = PackedVector2Array(8, 0, -8, 0, -8, -8, 8, -8)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-8, -8, 8, -8, 8, 0, -8, 0)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_cmfv5"]
+vertices = PackedVector2Array(8, 8, 0, 8, 0, -8, 8, -8)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(8, -8, 8, 8, 0, 8, 0, -8)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_ksf1v"]
+vertices = PackedVector2Array(0, 8, -8, 8, -8, -8, 0, -8)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-8, 8, -8, -8, 0, -8, 0, 8)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_rt324"]
+vertices = PackedVector2Array(8, 8, 0, 8, 0, 0, 8, 0)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(8, 8, 0, 8, 0, 0, 8, 0)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_n57kw"]
+vertices = PackedVector2Array(8, 0, 0, 0, 0, -8, 8, -8)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(8, -8, 8, 0, 0, 0, 0, -8)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_hrxr5"]
+vertices = PackedVector2Array(0, 8, -8, 8, -8, 0, 0, 0)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-8, 8, -8, 0, 0, 0, 0, 8)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_3x2yr"]
+vertices = PackedVector2Array(0, 0, -8, 0, -8, -8, 0, -8)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-8, -8, 0, -8, 0, 0, -8, 0)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_vnbnw"]
+vertices = PackedVector2Array(8, -8, 8, 0, 0, 0, -8, -8, -8, 8, 0, 8)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 3, 2, 5)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-8, 8, -8, -8, 8, -8, 8, 0, 0, 0, 0, 8)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_rbr3c"]
+vertices = PackedVector2Array(0, 0, 8, 0, 8, 8, -8, 8, -8, -8, 0, -8)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(0, 3, 4, 5)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(8, 8, -8, 8, -8, -8, 0, -8, 0, 0, 8, 0)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_ppbml"]
+vertices = PackedVector2Array(8, -8, 8, 8, 0, 8, 0, 0, -8, -8, -8, 0)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 0, 3, 5)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-8, -8, 8, -8, 8, 8, 0, 8, 0, 0, -8, 0)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_ilbnj"]
+vertices = PackedVector2Array(8, 8, -8, 8, -8, 0, 0, 0, 8, -8, 0, -8)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 0, 3, 5)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(8, -8, 8, 8, -8, 8, -8, 0, 0, 0, 0, -8)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_l7wr2"]
+vertices = PackedVector2Array(8, 8, -8, 8, -8, -8, 8, -8)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)])
+agent_radius = 0.0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sx7c6"]
+texture = ExtResource("2_clfpx")
+separation = Vector2i(1, 1)
+5:16/0 = 0
+5:16/0/modulate = Color(0, 1, 1, 1)
+5:16/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_rt324")
+5:17/0 = 0
+5:17/0/modulate = Color(0, 1, 1, 1)
+5:17/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_n57kw")
+6:17/0 = 0
+6:17/0/modulate = Color(0, 1, 1, 1)
+6:17/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_3x2yr")
+6:16/0 = 0
+6:16/0/modulate = Color(0, 1, 1, 1)
+6:16/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_hrxr5")
+7:16/0 = 0
+7:16/0/modulate = Color(0, 1, 1, 1)
+7:16/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_vnbnw")
+7:17/0 = 0
+7:17/0/modulate = Color(0, 1, 1, 1)
+7:17/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_rbr3c")
+8:17/0 = 0
+8:17/0/modulate = Color(0, 1, 1, 1)
+8:17/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ilbnj")
+8:16/0 = 0
+8:16/0/modulate = Color(0, 1, 1, 1)
+8:16/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ppbml")
+1:17/0 = 0
+1:17/0/modulate = Color(0, 1, 1, 1)
+1:17/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_cub5c")
+1:15/0 = 0
+1:15/0/modulate = Color(0, 1, 1, 1)
+1:15/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_sx7c6")
+2:17/0 = 0
+2:17/0/modulate = Color(0, 1, 1, 1)
+2:17/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_cmfv5")
+4:17/0 = 0
+4:17/0/modulate = Color(0, 1, 1, 1)
+4:17/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ksf1v")
+9:16/0 = 0
+9:16/0/modulate = Color(0, 1, 1, 1)
+9:16/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_l7wr2")
+
 [resource]
 occlusion_layer_0/light_mask = 1
 navigation_layer_0/layers = 1
 sources/0 = SubResource("TileSetAtlasSource_sjsji")
+sources/1 = SubResource("TileSetAtlasSource_sx7c6")

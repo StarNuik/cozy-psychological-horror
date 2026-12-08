@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dqoynilygkono"]
+
+[node name="Lighting" type="Node2D" unique_id=1943298143]
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1946447555]
+color = Color(0.103743516, 0.10374353, 0.103743516, 1)

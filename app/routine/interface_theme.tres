@@ -1,0 +1,6 @@
+[gd_resource type="Theme" format=3 uid="uid://bl0dnvgda55o0"]
+
+[ext_resource type="FontFile" uid="uid://co7ka48ftqwtj" path="res://SpaceMono-Regular.ttf" id="1_2pbd4"]
+
+[resource]
+default_font = ExtResource("1_2pbd4")

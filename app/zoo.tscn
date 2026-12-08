@@ -1,0 +1,104 @@
+[gd_scene format=4 uid="uid://b0u8x41lyhlry"]
+
+[ext_resource type="PackedScene" uid="uid://dqoynilygkono" path="res://lighting.tscn" id="1_j32il"]
+[ext_resource type="TileSet" uid="uid://d3oy2b6gywkoy" path="res://navigation_tile_set.tres" id="2_fyn2c"]
+[ext_resource type="TileSet" uid="uid://6rs3vqx1akcj" path="res://building_tile_set.tres" id="3_lw2b8"]
+[ext_resource type="PackedScene" uid="uid://c5v1u86x2ef3j" path="res://player_character.tscn" id="3_wavu7"]
+[ext_resource type="PackedScene" uid="uid://eg5o50hjvxvn" path="res://npc.tscn" id="4_lw2b8"]
+[ext_resource type="Script" uid="uid://dfwo58dtacj6w" path="res://routine/task.gd" id="5_fyn2c"]
+[ext_resource type="Texture2D" uid="uid://c6lm57chnrs14" path="res://routine/Sprite-0001.png" id="7_lw2b8"]
+[ext_resource type="Theme" uid="uid://bl0dnvgda55o0" path="res://routine/interface_theme.tres" id="7_oywgv"]
+[ext_resource type="Texture2D" uid="uid://b6ix0u8622y7e" path="res://routine/Sprite-0011.png" id="7_yt30y"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wbm84"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_lw2b8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_yt30y")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 2.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wbm84"]
+size = Vector2(32, 32)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wbm84"]
+radius = 64.0
+
+[node name="Zoo" type="Node" unique_id=862603085]
+
+[node name="Node2D" type="Node2D" parent="." unique_id=657220594]
+
+[node name="Lighting" parent="Node2D" unique_id=1943298143 instance=ExtResource("1_j32il")]
+visible = false
+
+[node name="Tiles" type="Node2D" parent="Node2D" unique_id=133610398]
+
+[node name="NavigationLayer" type="TileMapLayer" parent="Node2D/Tiles" unique_id=65109878]
+tile_map_data = PackedByteArray("AAACAP//AQAJABAAAAAAAP//AQAJABAAAAABAP//AQAJABAAAAAAAAAAAQAJABAAAAABAAAAAQAJABAAAAACAAAAAQAJABAAAAADAP//AQAJABAAAAADAAAAAQAJABAAAAAEAP//AQAJABAAAAAEAAAAAQAJABAAAAAHAP//AQACABEAAAAHAAAAAQACABEAAAAIAP//AQAJABAAAAAIAAAAAQAJABAAAAAJAP//AQAJABAAAAAJAAAAAQAJABAAAAAKAP//AQAJABAAAAAKAAAAAQAJABAAAAALAP//AQAJABAAAAALAAAAAQAJABAAAAAMAP//AQAJABAAAAAMAAAAAQAJABAAAAANAP//AQAJABAAAAANAAAAAQAJABAAAAAOAP//AQAJABAAAAAOAAAAAQAJABAAAAAPAP//AQAJABAAAAAPAAAAAQAJABAAAAAQAP//AQAJABAAAAAQAAAAAQAJABAAAAARAP//AQAJABAAAAARAAAAAQAJABAAAAASAP//AQAJABAAAAASAAAAAQAJABAAAAATAP//AQAJABAAAAATAAAAAQAJABAAAAAUAP//AQAJABAAAAAUAAAAAQAJABAAAAAVAP//AQAJABAAAAAVAAAAAQAJABAAAAAWAP//AQAJABAAAAAWAAAAAQAJABAAAAAXAP//AQAJABAAAAAXAAAAAQAJABAAAAAYAP//AQAJABAAAAAYAAAAAQAJABAAAAAZAP//AQAJABAAAAAZAAAAAQAJABAAAAAaAP//AQAJABAAAAAaAAAAAQAJABAAAAAbAP//AQAJABAAAAAbAAAAAQAJABAAAAAcAP//AQAJABAAAAAcAAAAAQAJABAAAAAdAP//AQAJABAAAAAdAAAAAQAJABAAAAAeAP//AQAJABAAAAAeAAAAAQAJABAAAAAfAP//AQAJABAAAAAfAAAAAQAJABAAAAAgAP//AQAJABAAAAAgAAAAAQAJABAAAAAhAP//AQAJABAAAAAhAAAAAQAJABAAAAAiAP//AQAJABAAAAAiAAAAAQAJABAAAAAjAP//AQAJABAAAAAjAAAAAQAJABAAAAAkAP//AQAJABAAAAAkAAAAAQAJABAAAAAlAP//AQAJABAAAAAlAAAAAQAJABAAAAAmAP//AQAJABAAAAAmAAAAAQAJABAAAAAnAP//AQAJABAAAAAnAAAAAQAJABAAAAAoAP//AQAJABAAAAAoAAAAAQAJABAAAAApAP//AQAJABAAAAApAAAAAQAJABAAAAAqAP//AQAJABAAAAAqAAAAAQAJABAAAAAFAP7/AQAHABAAAAAHAP7/AQAIABAAAAAHAAEAAQAIABEAAAAFAAEAAQAHABEAAAAEAAIAAQAFABEAAAAEAP3/AQAFABAAAAAIAP3/AQAGABAAAAAIAAIAAQAGABEAAAAFAP3/AQABAA8AAAAGAP3/AQABAA8AAAAHAP3/AQABAA8AAAAFAAIAAQABABEAAAAGAAIAAQABABEAAAAHAAIAAQABABEAAAAGAP7/AQABABEAAAAGAAEAAQABAA8AAAAFAAAAAQAEABEAAAAFAP//AQAEABEAAAAIAAEAAQAEABEAAAAIAP7/AQAEABEAAAAEAAEAAQACABEAAAAEAP7/AQACABEAAAATAP3/AQAEABEAAAATAP7/AQAEABEAAAASAP3/AQACABEAAAASAP7/AQACABEAAAATAPv/AQAEABEAAAASAPr/AQAFABAAAAATAPr/AQAGABAAAAASAPv/AQACABEAAAASAPz/AQACABEAAAATAPz/AQAEABEAAAALAPz/AQACABEAAAALAP3/AQACABEAAAALAP7/AQACABEAAAAMAPz/AQAEABEAAAAMAP3/AQAEABEAAAAMAP7/AQAEABEAAAALAPr/AQAFABAAAAAMAPr/AQAGABAAAAALAPv/AQACABEAAAAMAPv/AQAEABEAAAA=")
+tile_set = ExtResource("2_fyn2c")
+
+[node name="BuildingLayer" type="TileMapLayer" parent="Node2D/Tiles" unique_id=866785231]
+tile_map_data = PackedByteArray("AAASAPz/AAABAAAAAAATAPz/AAABAAAAAAATAPv/AAABAAAAAAASAPv/AAABAAAAAAASAP3/AAAAAAAAAAASAP7/AAAAAAAAAAATAP7/AAAAAAAAAAATAP3/AAAAAAAAAAARAPv/AAAJAAEAAAARAPz/AAAJAAEAAAARAP3/AAAIAAEAAAARAP7/AAAIAAMAAAAUAPv/AAALAAEAAAAUAPz/AAALAAEAAAAUAP3/AAAHAAEAAAAUAP7/AAALAAMAAAARAPn/AAAJAAEAAAASAPn/AAAKAAMAAAATAPn/AAAKAAMAAAAUAPn/AAALAAEAAAARAPj/AAAJAAAAAAASAPj/AAAKAAAAAAATAPj/AAAKAAAAAAAUAPj/AAALAAAAAAARAPr/AAAJAAEAAAASAPr/AAABAAAAAAATAPr/AAABAAAAAAAUAPr/AAALAAEAAAAKAPj/AAAJAAAAAAAKAPn/AAAJAAEAAAAKAPr/AAAJAAEAAAAKAPv/AAAJAAEAAAAKAPz/AAAJAAEAAAAKAP3/AAAIAAEAAAAKAP7/AAAIAAMAAAALAPj/AAAKAAAAAAALAPn/AAAKAAMAAAALAPr/AAABAAAAAAALAPv/AAABAAAAAAALAPz/AAABAAAAAAALAP3/AAAAAAAAAAALAP7/AAAAAAAAAAAMAPj/AAAKAAAAAAAMAPn/AAAKAAMAAAAMAPr/AAABAAAAAAAMAPv/AAABAAAAAAAMAPz/AAABAAAAAAAMAP3/AAAAAAAAAAAMAP7/AAAAAAAAAAANAPj/AAALAAAAAAANAPn/AAALAAEAAAANAPr/AAALAAEAAAANAPv/AAALAAEAAAANAPz/AAALAAEAAAANAP3/AAAHAAEAAAANAP7/AAALAAMAAAA=")
+tile_set = ExtResource("3_lw2b8")
+
+[node name="PlayerCharacter" parent="Node2D" unique_id=736178698 instance=ExtResource("3_wavu7")]
+position = Vector2(25, 6)
+
+[node name="Npc" parent="Node2D" unique_id=475664308 instance=ExtResource("4_lw2b8")]
+position = Vector2(192, -60)
+
+[node name="Task" type="Node2D" parent="Node2D" unique_id=1255398865]
+position = Vector2(304, -80)
+script = ExtResource("5_fyn2c")
+IDLE_COLOR = Color(1, 1, 1, 1)
+HIGHLIGHT_COLOR = Color(1, 0.88235295, 0, 1)
+IN_PROGRESS_COLOR = Color(1, 0.44705883, 0, 1)
+FINISHED_COLOR = Color(0, 1, 0, 1)
+DURATION = 3.0
+
+[node name="Timer" type="Timer" parent="Node2D/Task" unique_id=946368974]
+one_shot = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Node2D/Task" unique_id=1052217328]
+visible = false
+sprite_frames = SubResource("SpriteFrames_wbm84")
+
+[node name="TaskAreaOutline" type="Sprite2D" parent="Node2D/Task" unique_id=1468735737]
+texture = ExtResource("7_lw2b8")
+
+[node name="TaskArea" type="Area2D" parent="Node2D/Task" unique_id=60832997]
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Task/TaskArea" unique_id=1397517523]
+shape = SubResource("RectangleShape2D_wbm84")
+
+[node name="HighlightArea" type="Area2D" parent="Node2D/Task" unique_id=1234998221]
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Task/HighlightArea" unique_id=36815209]
+shape = SubResource("CircleShape2D_wbm84")
+
+[node name="Label" type="Label" parent="Node2D/Task" unique_id=1436266944]
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 112.0
+offset_bottom = 112.0
+scale = Vector2(0.25, 0.25)
+theme = ExtResource("7_oywgv")
+theme_override_font_sizes/font_size = 18
+text = "Test Task"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="area_entered" from="Node2D/Task/TaskArea" to="Node2D/Task" method="_on_task_area_area_entered"]
+[connection signal="area_exited" from="Node2D/Task/TaskArea" to="Node2D/Task" method="_on_task_area_area_exited"]
+[connection signal="area_entered" from="Node2D/Task/HighlightArea" to="Node2D/Task" method="_on_highlight_area_area_entered"]
+[connection signal="area_exited" from="Node2D/Task/HighlightArea" to="Node2D/Task" method="_on_highlight_area_area_exited"]
