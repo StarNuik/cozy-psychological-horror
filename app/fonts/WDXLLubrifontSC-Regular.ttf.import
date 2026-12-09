@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://c86w1nwnpc50n"
-path="res://.godot/imported/Stylish-Regular.ttf-ea1b62c91009d56cb99fe8c75ba536a8.fontdata"
+uid="uid://dxcw1hepd3r8l"
+path="res://.godot/imported/WDXLLubrifontSC-Regular.ttf-d1e38288df3882443a3d5016ae7ddcd9.fontdata"
 
 [deps]
 
-source_file="res://Stylish-Regular.ttf"
-dest_files=["res://.godot/imported/Stylish-Regular.ttf-ea1b62c91009d56cb99fe8c75ba536a8.fontdata"]
+source_file="res://fonts/WDXLLubrifontSC-Regular.ttf"
+dest_files=["res://.godot/imported/WDXLLubrifontSC-Regular.ttf-d1e38288df3882443a3d5016ae7ddcd9.fontdata"]
 
 [params]
 

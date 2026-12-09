@@ -6,23 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://c5v1u86x2ef3j" path="res://player_character.tscn" id="3_wavu7"]
 [ext_resource type="PackedScene" uid="uid://eg5o50hjvxvn" path="res://npc.tscn" id="4_lw2b8"]
 [ext_resource type="Script" uid="uid://dfwo58dtacj6w" path="res://routine/task.gd" id="5_fyn2c"]
-[ext_resource type="Texture2D" uid="uid://c6lm57chnrs14" path="res://routine/Sprite-0001.png" id="7_lw2b8"]
-[ext_resource type="Theme" uid="uid://bl0dnvgda55o0" path="res://routine/interface_theme.tres" id="7_oywgv"]
-[ext_resource type="Texture2D" uid="uid://b6ix0u8622y7e" path="res://routine/Sprite-0011.png" id="7_yt30y"]
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_wbm84"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("7_lw2b8")
-}, {
-"duration": 1.0,
-"texture": ExtResource("7_yt30y")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 2.0
-}]
+[ext_resource type="PackedScene" uid="uid://lvbsym0hwxig" path="res://routine/task_visuals.tscn" id="5_lw2b8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wbm84"]
 size = Vector2(32, 32)
@@ -47,12 +31,6 @@ tile_set = ExtResource("2_fyn2c")
 tile_map_data = PackedByteArray("AAASAPz/AAABAAAAAAATAPz/AAABAAAAAAATAPv/AAABAAAAAAASAPv/AAABAAAAAAASAP3/AAAAAAAAAAASAP7/AAAAAAAAAAATAP7/AAAAAAAAAAATAP3/AAAAAAAAAAARAPv/AAAJAAEAAAARAPz/AAAJAAEAAAARAP3/AAAIAAEAAAARAP7/AAAIAAMAAAAUAPv/AAALAAEAAAAUAPz/AAALAAEAAAAUAP3/AAAHAAEAAAAUAP7/AAALAAMAAAARAPn/AAAJAAEAAAASAPn/AAAKAAMAAAATAPn/AAAKAAMAAAAUAPn/AAALAAEAAAARAPj/AAAJAAAAAAASAPj/AAAKAAAAAAATAPj/AAAKAAAAAAAUAPj/AAALAAAAAAARAPr/AAAJAAEAAAASAPr/AAABAAAAAAATAPr/AAABAAAAAAAUAPr/AAALAAEAAAAKAPj/AAAJAAAAAAAKAPn/AAAJAAEAAAAKAPr/AAAJAAEAAAAKAPv/AAAJAAEAAAAKAPz/AAAJAAEAAAAKAP3/AAAIAAEAAAAKAP7/AAAIAAMAAAALAPj/AAAKAAAAAAALAPn/AAAKAAMAAAALAPr/AAABAAAAAAALAPv/AAABAAAAAAALAPz/AAABAAAAAAALAP3/AAAAAAAAAAALAP7/AAAAAAAAAAAMAPj/AAAKAAAAAAAMAPn/AAAKAAMAAAAMAPr/AAABAAAAAAAMAPv/AAABAAAAAAAMAPz/AAABAAAAAAAMAP3/AAAAAAAAAAAMAP7/AAAAAAAAAAANAPj/AAALAAAAAAANAPn/AAALAAEAAAANAPr/AAALAAEAAAANAPv/AAALAAEAAAANAPz/AAALAAEAAAANAP3/AAAHAAEAAAANAP7/AAALAAMAAAA=")
 tile_set = ExtResource("3_lw2b8")
 
-[node name="PlayerCharacter" parent="Node2D" unique_id=736178698 instance=ExtResource("3_wavu7")]
-position = Vector2(25, 6)
-
-[node name="Npc" parent="Node2D" unique_id=475664308 instance=ExtResource("4_lw2b8")]
-position = Vector2(192, -60)
-
 [node name="Task" type="Node2D" parent="Node2D" unique_id=1255398865]
 position = Vector2(304, -80)
 script = ExtResource("5_fyn2c")
@@ -64,13 +42,6 @@ DURATION = 3.0
 
 [node name="Timer" type="Timer" parent="Node2D/Task" unique_id=946368974]
 one_shot = true
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Node2D/Task" unique_id=1052217328]
-sprite_frames = SubResource("SpriteFrames_wbm84")
-
-[node name="TaskAreaOutline" type="Sprite2D" parent="Node2D/Task" unique_id=1468735737]
-visible = false
-texture = ExtResource("7_lw2b8")
 
 [node name="TaskArea" type="Area2D" parent="Node2D/Task" unique_id=60832997]
 collision_layer = 0
@@ -86,17 +57,13 @@ monitorable = false
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Task/HighlightArea" unique_id=36815209]
 shape = SubResource("CircleShape2D_wbm84")
 
-[node name="Label" type="Label" parent="Node2D/Task" unique_id=1436266944]
-offset_left = -16.0
-offset_top = -16.0
-offset_right = 112.0
-offset_bottom = 112.0
-scale = Vector2(0.25, 0.25)
-theme = ExtResource("7_oywgv")
-theme_override_font_sizes/font_size = 18
-text = "Test Task"
-horizontal_alignment = 1
-vertical_alignment = 1
+[node name="TaskVisuals" parent="Node2D/Task" unique_id=1137793124 instance=ExtResource("5_lw2b8")]
+
+[node name="PlayerCharacter" parent="Node2D" unique_id=736178698 instance=ExtResource("3_wavu7")]
+position = Vector2(25, 6)
+
+[node name="Npc" parent="Node2D" unique_id=475664308 instance=ExtResource("4_lw2b8")]
+position = Vector2(192, -60)
 
 [connection signal="timeout" from="Node2D/Task/Timer" to="Node2D/Task" method="_on_timer_timeout"]
 [connection signal="area_entered" from="Node2D/Task/TaskArea" to="Node2D/Task" method="_on_task_area_area_entered"]

@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://co7ka48ftqwtj"
-path="res://.godot/imported/SpaceMono-Regular.ttf-b1f9ee0b451af17ef42ae0f1096bb312.fontdata"
+uid="uid://c1o5cgb20gxkv"
+path="res://.godot/imported/Rationale-Regular.ttf-484ef2b55d845b05eb96c48cb6bf345e.fontdata"
 
 [deps]
 
-source_file="res://SpaceMono-Regular.ttf"
-dest_files=["res://.godot/imported/SpaceMono-Regular.ttf-b1f9ee0b451af17ef42ae0f1096bb312.fontdata"]
+source_file="res://fonts/Rationale-Regular.ttf"
+dest_files=["res://.godot/imported/Rationale-Regular.ttf-484ef2b55d845b05eb96c48cb6bf345e.fontdata"]
 
 [params]
 

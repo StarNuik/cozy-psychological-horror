@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://lvbsym0hwxig"]
+
+[ext_resource type="Script" uid="uid://ba7wcs0luaart" path="res://routine/task_visuals.gd" id="1_gx8qe"]
+[ext_resource type="SpriteFrames" uid="uid://b7dilkk1fsk45" path="res://routine/border_animation/border_frames.tres" id="2_g14yb"]
+[ext_resource type="SpriteFrames" uid="uid://kk74x2ipy2ej" path="res://routine/progress_animation/progress_frames.tres" id="3_scpex"]
+[ext_resource type="Theme" uid="uid://bl0dnvgda55o0" path="res://routine/diegetic_ui_theme.tres" id="4_a66qa"]
+
+[node name="TaskVisuals" type="Node2D" unique_id=1137793124]
+script = ExtResource("1_gx8qe")
+
+[node name="BorderSprite" type="AnimatedSprite2D" parent="." unique_id=380918052]
+sprite_frames = ExtResource("2_g14yb")
+
+[node name="ProgressSprite" type="AnimatedSprite2D" parent="." unique_id=644677079]
+scale = Vector2(0.25, 0.25)
+sprite_frames = ExtResource("3_scpex")
+
+[node name="Label" type="Label" parent="." unique_id=869785905]
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 112.0
+offset_bottom = 112.0
+scale = Vector2(0.25, 0.25)
+theme = ExtResource("4_a66qa")
+theme_override_constants/line_spacing = -10
+theme_override_font_sizes/font_size = 32
+text = "Empty String"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+clip_text = true

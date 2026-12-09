@@ -1,0 +1,30 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://kk74x2ipy2ej"]
+
+[ext_resource type="Texture2D" uid="uid://db2lhby21mtnc" path="res://routine/progress_animation/progress_empty.png" id="1_8blun"]
+[ext_resource type="Texture2D" uid="uid://bvv6fxoawpdr0" path="res://routine/progress_animation/progress_CCW_25.png" id="2_o77xy"]
+[ext_resource type="Texture2D" uid="uid://j5ephet7hfev" path="res://routine/progress_animation/progress_CCW_50.png" id="3_felxl"]
+[ext_resource type="Texture2D" uid="uid://b3yyi736b6m1m" path="res://routine/progress_animation/progress_CCW_75.png" id="4_j2gwc"]
+[ext_resource type="Texture2D" uid="uid://b5xp05ou0geiw" path="res://routine/progress_animation/progress_full.png" id="5_propy"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_8blun")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_o77xy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_felxl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_j2gwc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_propy")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]

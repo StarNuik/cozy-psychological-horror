@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://cm2dfmfnijmah" path="res://city_tilemap.png" id="1_kh24r"]
 [ext_resource type="Script" uid="uid://bxv2q6qrcx7ip" path="res://npc.gd" id="2_ul7y6"]
 [ext_resource type="Texture2D" uid="uid://g6ksomtiybrc" path="res://message_square.png" id="3_bc6q4"]
-[ext_resource type="FontFile" uid="uid://c86w1nwnpc50n" path="res://Stylish-Regular.ttf" id="4_ul7y6"]
+[ext_resource type="FontFile" uid="uid://c86w1nwnpc50n" path="res://fonts/Stylish-Regular.ttf" id="4_ul7y6"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_suq7a"]
 texture = ExtResource("3_bc6q4")

@@ -1,0 +1,18 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://b7dilkk1fsk45"]
+
+[ext_resource type="Texture2D" uid="uid://c6lm57chnrs14" path="res://routine/border_animation/Sprite-0001.png" id="1_ri0jt"]
+[ext_resource type="Texture2D" uid="uid://b6ix0u8622y7e" path="res://routine/border_animation/Sprite-0011.png" id="2_1cvog"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ri0jt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_1cvog")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 2.0
+}]
