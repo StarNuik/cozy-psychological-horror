@@ -1,0 +1,6 @@
+[gd_resource type="Theme" format=3 uid="uid://3ppfl8k0fmlx"]
+
+[ext_resource type="FontFile" uid="uid://c1o5cgb20gxkv" path="res://fonts/Rationale-Regular.ttf" id="1_bvxuj"]
+
+[resource]
+default_font = ExtResource("1_bvxuj")

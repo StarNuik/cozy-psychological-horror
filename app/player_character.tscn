@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://6o226ybgw4va" path="res://player_character.gd" id="2_6qc1w"]
 [ext_resource type="Texture2D" uid="uid://dt01jqrwawnll" path="res://shape_a.png" id="3_uuvki"]
 [ext_resource type="FontFile" uid="uid://coc34jn1o746d" path="res://NotoColorEmoji.ttf" id="4_04jrr"]
+[ext_resource type="Theme" uid="uid://3ppfl8k0fmlx" path="res://routine/ui_theme.tres" id="5_6qc1w"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_jd3ek"]
 radius = 8.0
@@ -64,3 +65,26 @@ monitoring = false
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BarkArea" unique_id=1078412787]
 position = Vector2(0, -4)
 shape = SubResource("CircleShape2D_jd3ek")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1878504304]
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer" unique_id=678228590]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MarginContainer" unique_id=581257225]
+layout_mode = 2
+alignment = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=1135873476]
+layout_mode = 2
+theme = ExtResource("5_6qc1w")
+theme_override_font_sizes/font_size = 28
+text = "Click / Hold LMB - Move"
+horizontal_alignment = 2
+vertical_alignment = 2
