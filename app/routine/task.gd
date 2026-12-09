@@ -1,5 +1,8 @@
 extends Node2D
 
+signal finished
+signal finished_and_left
+
 enum State {
 	IDLE,
 	HIGHLIGHTED,
@@ -10,6 +13,8 @@ enum State {
 @export var HIGHLIGHT_COLOR: Color
 @export var IN_PROGRESS_COLOR: Color
 @export var FINISHED_COLOR: Color
+@export var TEXT_IDLE_COLOR: Color
+@export var TEXT_PRESENT_COLOR: Color
 @export var DURATION: float = 1
 
 var _state: State = State.IDLE
@@ -54,9 +59,11 @@ func _process_state_update() -> void:
 	match _state:
 		State.IDLE:
 			$TaskVisuals.border_color = IDLE_COLOR
+			$TaskVisuals.text_color = TEXT_IDLE_COLOR
 			$TaskVisuals.show_state = $TaskVisuals.Show.LABEL
 		State.HIGHLIGHTED:
 			$TaskVisuals.border_color = HIGHLIGHT_COLOR
+			$TaskVisuals.text_color = TEXT_PRESENT_COLOR
 			$TaskVisuals.is_border_animated = false
 			$TaskVisuals.show_state = $TaskVisuals.Show.LABEL
 			if not _timer.is_stopped():
