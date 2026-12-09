@@ -14,56 +14,63 @@ enum State {
 @export var DURATION: float = 1
 
 var _state: State = State.IDLE
-var _timer: Timer
 
 var _outline_color: Color:
-	get:
-		return $TaskAreaOutline.modulate
 	set(val):
-		$TaskAreaOutline.modulate = val
+		$AnimatedSprite2D.modulate = val
 
+var _timer: Timer:
+	get:
+		return $Timer
 
-func _physics_process(delta: float) -> void:
-	match _state:
-		State.IDLE:
-			_outline_color = IDLE_COLOR
-		State.HIGHLIGHTED:
-			_outline_color = HIGHLIGHT_COLOR
-		State.IN_PROGRESS:
-			_outline_color = IN_PROGRESS_COLOR
-			if not _timer:
-				_timer = Timer.new()
-				add_child(_timer)
-				_timer.start(DURATION)
-				_timer.one_shot = true
-			if _timer.is_stopped():
-				_state = State.FINISHED
-				remove_child(_timer)
-				_timer.queue_free()
-				_timer = null
-		State.FINISHED:
-			_outline_color = FINISHED_COLOR
+var _is_animating: bool:
+	set(val):
+		if val:
+			$AnimatedSprite2D.play()
+		else:
+			$AnimatedSprite2D.stop()
+
+func _ready():
+	_outline_color = IDLE_COLOR
+	pass
+
+#func _physics_process(delta: float) -> void:
+	#match _state:
+		#State.IN_PROGRESS:
+			#_outline_color = IN_PROGRESS_COLOR
+			#if not _timer:
+				#_timer.start(DURATION)
+			#if _timer.is_stopped():
+				#_state = State.FINISHED
+		#State.FINISHED:
+			#_outline_color = FINISHED_COLOR
 
 
 func _on_highlight_area_area_entered(area: Area2D) -> void:
-	assert(_state == State.IDLE)
-	_state = State.HIGHLIGHTED
+	_outline_color = HIGHLIGHT_COLOR
 	pass
 
 
 func _on_task_area_area_entered(area: Area2D) -> void:
-	assert(_state == State.HIGHLIGHTED)
-	_state = State.IN_PROGRESS
+	_outline_color = IN_PROGRESS_COLOR
+	_is_animating = true
+	_timer.start(DURATION)
+	pass
+
+
+func _on_timer_timeout() -> void:
+	_outline_color = FINISHED_COLOR
+	_is_animating = false
 	pass
 
 
 func _on_task_area_area_exited(area: Area2D) -> void:
-	assert(_state == State.IN_PROGRESS or _state == State.FINISHED)
-	_state = State.HIGHLIGHTED
+	_timer.stop()
+	_is_animating = false
+	_outline_color = HIGHLIGHT_COLOR
 	pass
 
 
 func _on_highlight_area_area_exited(area: Area2D) -> void:
-	assert(_state == State.HIGHLIGHTED)
-	_state = State.IDLE
+	_outline_color = IDLE_COLOR
 	pass

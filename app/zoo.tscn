@@ -56,9 +56,9 @@ position = Vector2(192, -60)
 [node name="Task" type="Node2D" parent="Node2D" unique_id=1255398865]
 position = Vector2(304, -80)
 script = ExtResource("5_fyn2c")
-IDLE_COLOR = Color(1, 1, 1, 1)
-HIGHLIGHT_COLOR = Color(1, 0.88235295, 0, 1)
-IN_PROGRESS_COLOR = Color(1, 0.44705883, 0, 1)
+IDLE_COLOR = Color(1, 1, 1, 0.31764707)
+HIGHLIGHT_COLOR = Color(1, 1, 1, 1)
+IN_PROGRESS_COLOR = Color(1, 1, 1, 1)
 FINISHED_COLOR = Color(0, 1, 0, 1)
 DURATION = 3.0
 
@@ -66,10 +66,10 @@ DURATION = 3.0
 one_shot = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Node2D/Task" unique_id=1052217328]
-visible = false
 sprite_frames = SubResource("SpriteFrames_wbm84")
 
 [node name="TaskAreaOutline" type="Sprite2D" parent="Node2D/Task" unique_id=1468735737]
+visible = false
 texture = ExtResource("7_lw2b8")
 
 [node name="TaskArea" type="Area2D" parent="Node2D/Task" unique_id=60832997]
@@ -98,6 +98,7 @@ text = "Test Task"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[connection signal="timeout" from="Node2D/Task/Timer" to="Node2D/Task" method="_on_timer_timeout"]
 [connection signal="area_entered" from="Node2D/Task/TaskArea" to="Node2D/Task" method="_on_task_area_area_entered"]
 [connection signal="area_exited" from="Node2D/Task/TaskArea" to="Node2D/Task" method="_on_task_area_area_exited"]
 [connection signal="area_entered" from="Node2D/Task/HighlightArea" to="Node2D/Task" method="_on_highlight_area_area_entered"]
