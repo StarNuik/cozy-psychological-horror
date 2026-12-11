@@ -18,7 +18,8 @@ config/icon="res://icon.svg"
 [autoload]
 
 ServiceLocator="*uid://bsuuvec5v8ouf"
-Model="*uid://b6yme2r3icca6"
+EventBus="*uid://b5ajwr4objsi4"
+PuiModel="*uid://b6yme2r3icca6"
 
 [display]
 

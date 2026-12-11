@@ -1,0 +1,1 @@
+class_name TaskCompleteEvent extends TaskBaseEvent

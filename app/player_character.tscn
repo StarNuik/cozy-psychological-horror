@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://dt01jqrwawnll" path="res://shape_a.png" id="3_uuvki"]
 [ext_resource type="FontFile" uid="uid://coc34jn1o746d" path="res://NotoColorEmoji.ttf" id="4_04jrr"]
 [ext_resource type="Theme" uid="uid://3ppfl8k0fmlx" path="res://routine/ui_theme.tres" id="5_6qc1w"]
+[ext_resource type="Script" uid="uid://cyjlme7vt05mo" path="res://player_ui/pui_controller.gd" id="6_uuvki"]
+[ext_resource type="Script" uid="uid://bsmb6a25fgmyg" path="res://player_ui/task_list_label.gd" id="7_04jrr"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_jd3ek"]
 radius = 8.0
@@ -96,11 +98,18 @@ text = "Click / Hold LMB - Move"
 horizontal_alignment = 2
 vertical_alignment = 2
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="CanvasLayer/Control/MarginContainer" unique_id=529970466]
+[node name="PlayerUi" type="Control" parent="CanvasLayer/Control/MarginContainer" unique_id=362908942]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="CanvasLayer/Control/MarginContainer/VBoxContainer2" unique_id=1197758722]
+[node name="Contoller" type="Node" parent="CanvasLayer/Control/MarginContainer/PlayerUi" unique_id=1439278930]
+script = ExtResource("6_uuvki")
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="CanvasLayer/Control/MarginContainer/PlayerUi" unique_id=529970466]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/MarginContainer/PlayerUi/VBoxContainer2" unique_id=1197758722]
 layout_mode = 2
-text = "Task list:
-[ ] - Empty Task
-[ ] - Empty Task"
+text = "Task list label not set!"
+script = ExtResource("7_04jrr")
