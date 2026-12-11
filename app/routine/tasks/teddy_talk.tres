@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="TaskDef" format=3 uid="uid://b4gnvcsxt7n0v"]
+
+[ext_resource type="Script" uid="uid://cplhimupxj43t" path="res://routine/task_def.gd" id="1_0luvk"]
+
+[resource]
+script = ExtResource("1_0luvk")
+NAME = "Talk to Teddy"
+metadata/_custom_type_script = "uid://cplhimupxj43t"

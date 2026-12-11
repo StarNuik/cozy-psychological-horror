@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://b7p4esxte0mxw"]
+
+[ext_resource type="Texture2D" uid="uid://ifq3dvi6l5m2" path="res://routine/tasks/tile_0074.png" id="1_tnphe"]
+[ext_resource type="Script" uid="uid://0iyerxqhwbec" path="res://routine/task_object.gd" id="2_7y4as"]
+[ext_resource type="Resource" uid="uid://dcpxecpwei3qf" path="res://routine/tasks/coffee.tres" id="3_fm2uv"]
+[ext_resource type="PackedScene" uid="uid://ydc8r3u7p5um" path="res://routine/task.tscn" id="4_lmqil"]
+
+[node name="CoffeeTask" type="Sprite2D" unique_id=76692489]
+texture = ExtResource("1_tnphe")
+offset = Vector2(0, -8)
+script = ExtResource("2_7y4as")
+TASK_DEF = ExtResource("3_fm2uv")
+
+[node name="Task" parent="." unique_id=1396020635 instance=ExtResource("4_lmqil")]
+position = Vector2(0, 16)
+LABEL_TEXT = "Pour yourself a coffee"
+
+[connection signal="finished" from="Task" to="." method="_on_task_finished"]

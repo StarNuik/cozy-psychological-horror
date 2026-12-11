@@ -27,6 +27,10 @@ var is_border_animated: bool:
 			$BorderSprite.stop()
 
 
+var text: String:
+	set(val):
+		$Label.text = val
+
 enum Show {
 	NONE,
 	LABEL,

@@ -3,6 +3,7 @@ extends Node2D
 signal finished
 signal finished_and_left
 
+
 enum State {
 	IDLE,
 	HIGHLIGHTED,
@@ -10,12 +11,11 @@ enum State {
 }
 
 @export var IDLE_COLOR: Color
-@export var HIGHLIGHT_COLOR: Color
 @export var IN_PROGRESS_COLOR: Color
 @export var FINISHED_COLOR: Color
 @export var TEXT_IDLE_COLOR: Color
-@export var TEXT_PRESENT_COLOR: Color
 @export var DURATION: float = 1
+@export var LABEL_TEXT: String = "Task.LABEL_TEXT not set!"
 
 var _state: State = State.IDLE
 var _is_finished := false
@@ -37,6 +37,7 @@ func reset() -> void:
 
 
 func _ready():
+	$TaskVisuals.text = LABEL_TEXT
 	_process_state_update()
 	#$TaskVisuals.border_color = IDLE_COLOR
 	pass
@@ -61,11 +62,7 @@ func _process_state_update() -> void:
 			$TaskVisuals.border_color = IDLE_COLOR
 			$TaskVisuals.text_color = TEXT_IDLE_COLOR
 			$TaskVisuals.show_state = $TaskVisuals.Show.LABEL
-		State.HIGHLIGHTED:
-			$TaskVisuals.border_color = HIGHLIGHT_COLOR
-			$TaskVisuals.text_color = TEXT_PRESENT_COLOR
 			$TaskVisuals.is_border_animated = false
-			$TaskVisuals.show_state = $TaskVisuals.Show.LABEL
 			if not _timer.is_stopped():
 				_timer.stop()
 		State.IN_PROGRESS:
@@ -84,14 +81,8 @@ func _process_state_update() -> void:
 			#$HighlightArea.visible = false
 
 
-func _on_highlight_area_area_entered(_area: Area2D) -> void:
-	assert(_state == State.IDLE)
-	_state = State.HIGHLIGHTED
-	_process_state_update()
-
-
 func _on_task_area_area_entered(_area: Area2D) -> void:
-	assert(_state == State.HIGHLIGHTED)
+	assert(_state == State.IDLE)
 	_state = State.IN_PROGRESS
 	_process_state_update()
 
@@ -99,16 +90,11 @@ func _on_task_area_area_entered(_area: Area2D) -> void:
 func _on_timer_timeout() -> void:
 	assert(_state == State.IN_PROGRESS)
 	_is_finished = true
+	finished.emit()
 	_process_state_update()
 
 
 func _on_task_area_area_exited(_area: Area2D) -> void:
 	assert(_state == State.IN_PROGRESS)
-	_state = State.HIGHLIGHTED
-	_process_state_update()
-
-
-func _on_highlight_area_area_exited(_area: Area2D) -> void:
-	assert(_state == State.HIGHLIGHTED)
 	_state = State.IDLE
 	_process_state_update()

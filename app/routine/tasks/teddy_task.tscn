@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dev88l5ntwv4u"]
+
+[ext_resource type="Texture2D" uid="uid://dpnbkcaowut1a" path="res://routine/tasks/teddy.png" id="1_gxfav"]
+[ext_resource type="Script" uid="uid://0iyerxqhwbec" path="res://routine/task_object.gd" id="2_ihm02"]
+[ext_resource type="Resource" uid="uid://b4gnvcsxt7n0v" path="res://routine/tasks/teddy_talk.tres" id="3_24k61"]
+[ext_resource type="PackedScene" uid="uid://ydc8r3u7p5um" path="res://routine/task.tscn" id="4_gd3ot"]
+
+[node name="TeddyTask" type="Sprite2D" unique_id=2061631347]
+scale = Vector2(0.041, 0.041)
+texture = ExtResource("1_gxfav")
+offset = Vector2(0, -192)
+script = ExtResource("2_ihm02")
+TASK_DEF = ExtResource("3_24k61")
+
+[node name="Task" parent="." unique_id=1396020635 instance=ExtResource("4_gd3ot")]
+position = Vector2(0, 390.2439)
+scale = Vector2(24.390244, 24.390244)
+DURATION = 5.0
+LABEL_TEXT = "Talk to Teddy"
+
+[connection signal="finished" from="Task" to="." method="_on_task_finished"]

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dpnbkcaowut1a"
-path="res://.godot/imported/teddy.png-bf6040421672aa54b0f9226ee96ef5ea.ctex"
+uid="uid://ktdvb7vd36lt"
+path="res://.godot/imported/tile_0086.png-77ea6fa8f1ca3c1149e61af4abc0acbf.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://routine/teddy.png"
-dest_files=["res://.godot/imported/teddy.png-bf6040421672aa54b0f9226ee96ef5ea.ctex"]
+source_file="res://routine/tasks/tile_0086.png"
+dest_files=["res://.godot/imported/tile_0086.png-77ea6fa8f1ca3c1149e61af4abc0acbf.ctex"]
 
 [params]
 

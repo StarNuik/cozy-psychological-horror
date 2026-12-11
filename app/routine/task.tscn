@@ -6,17 +6,12 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wbm84"]
 size = Vector2(32, 32)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_wbm84"]
-radius = 64.0
-
 [node name="Task" type="Node2D" unique_id=1396020635]
 script = ExtResource("1_cunji")
 IDLE_COLOR = Color(1, 1, 1, 1)
-HIGHLIGHT_COLOR = Color(1, 1, 1, 1)
 IN_PROGRESS_COLOR = Color(1, 1, 1, 1)
 FINISHED_COLOR = Color(0, 1, 0, 1)
 TEXT_IDLE_COLOR = Color(1, 1, 1, 1)
-TEXT_PRESENT_COLOR = Color(1, 1, 1, 1)
 DURATION = 3.0
 
 [node name="Timer" type="Timer" parent="." unique_id=1732146663]
@@ -29,17 +24,8 @@ monitorable = false
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TaskArea" unique_id=381812600]
 shape = SubResource("RectangleShape2D_wbm84")
 
-[node name="HighlightArea" type="Area2D" parent="." unique_id=349123478]
-collision_layer = 0
-monitorable = false
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HighlightArea" unique_id=386195626]
-shape = SubResource("CircleShape2D_wbm84")
-
 [node name="TaskVisuals" parent="." unique_id=1137793124 instance=ExtResource("2_ep02k")]
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="area_entered" from="TaskArea" to="." method="_on_task_area_area_entered"]
 [connection signal="area_exited" from="TaskArea" to="." method="_on_task_area_area_exited"]
-[connection signal="area_entered" from="HighlightArea" to="." method="_on_highlight_area_area_entered"]
-[connection signal="area_exited" from="HighlightArea" to="." method="_on_highlight_area_area_exited"]

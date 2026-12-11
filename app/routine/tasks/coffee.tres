@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="TaskDef" format=3 uid="uid://dcpxecpwei3qf"]
+
+[ext_resource type="Script" uid="uid://cplhimupxj43t" path="res://routine/task_def.gd" id="1_dxxkv"]
+
+[resource]
+script = ExtResource("1_dxxkv")
+NAME = "Pour yourself a coffee"
+metadata/_custom_type_script = "uid://cplhimupxj43t"
